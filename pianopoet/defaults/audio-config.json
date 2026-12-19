@@ -1,0 +1,47 @@
+{
+  "transcription_sample_rate": 16000,
+  "codec_sample_rate": 48000,
+  "codec_hop_samples": 960,
+  "encoders": {
+    "mel": {
+      "sample_rate": 16000,
+      "n_fft": 1366,
+      "hop_length": 160,
+      "n_mels": 256,
+      "f_min": 30,
+      "f_max": 8000
+    },
+    "stacked_mel": {
+      "sample_rate": 16000,
+      "hop_length": 160, "large_n_fft": 2048,
+      "large_n_mels": 384,
+      "large_f_min": 30,
+      "large_f_max": 8000,
+      "small_n_fft": 800,
+      "small_n_mels": 128,
+      "small_f_min": 30,
+      "small_f_max": 4000
+    }
+  },
+  "aug": {
+    "reverb_ratio": 0.75,
+    "noise_ratio": 0.75,
+    "eq_ratio": 0.5,
+    "distort_ratio": 0.05,
+    "clip_ratio": 0.05,
+    "pitch_shift_ratio": 0.02,
+    "min_snr": 20,
+    "max_snr": 50,
+    "min_dist_gain": 0,
+    "max_dist_gain": 25,
+    "min_clip_gain_db": 3,
+    "max_clip_gain_db": 12,
+    "hp_cutoff_range": [20, 400],
+    "lp_cutoff_range": [3500, 8000],
+    "eq_num_bands_range": [1, 2],
+    "eq_center_freq_range": [80, 7500],
+    "eq_gain_db_range": [-6, 6],
+    "eq_q_range": [0.5, 1.5],
+    "pitch_shift_cents_range": [-15, 15]
+  }
+}

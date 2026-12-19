@@ -1,0 +1,3 @@
+include config/pianopoet-base.json
+include scripts/*.py
+include scripts/*.sh

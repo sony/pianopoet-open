@@ -1,0 +1,32 @@
+{
+    "d_model": 768,
+    "n_heads": 12,
+    "n_kv_heads": 12,
+    "n_layers": 12,
+    "ff_mult": 4,
+    "drop_p": 0.0,
+    "max_seq_len": 3072,
+    "midi_vocab_size": 4339,
+    "codec_byte_vocab_size": 258,
+    "transcription_encoder": {
+        "arch": "conformer",
+        "feature_backend": "stacked_mel",
+        "config": {
+            "state": 512,
+            "heads": 8,
+            "layers": 4,
+            "ctx": 750,
+            "ff_mult": 4,
+            "conv_kernel": 15,
+            "dropout": 0.0,
+            "conv_norm": "group"
+        }
+    },
+    "codec_head": {
+        "arch": "causal_transformer",
+        "state": 512,
+        "heads": 8,
+        "ff_mult": 4
+    },
+    "grad_checkpoint": true
+}
