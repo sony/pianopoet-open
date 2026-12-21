@@ -8,7 +8,8 @@ codec *PianoPoet DAC*.
 
 📖 Read our [paper](https://arxiv.org/abs/2612.11981)<br>
 🤗 Download the checkpoints from our [Hugging Face page](https://huggingface.co/loubb/pianopoet)<br>
-🎹 Listen to examples on our [demo page](https://zzaudio.github.io/pianopoet-demopage/)
+🎹 Listen to examples on our [demo page](https://zzaudio.github.io/pianopoet-demopage/)<br>
+🛠️ Train PianoPoet DAC on your own audio with [PP-DAC-Open](https://github.com/sony/pp-dac-open#training)
 
 ## Installation
 
@@ -79,6 +80,8 @@ structure.
 
 ## Evaluation
 
+### Transcription
+
 To evaluate transcription on a held-out split, generate MIDI from its
 recordings with `--input_dir` and `--temp 0`, then score the resulting MIDI
 files against the references. Use matching filenames and relative paths for the
@@ -98,6 +101,13 @@ python -m pianopoet.eval.eval_transcribe \
     --est-dir transcriptions \
     --output-stats-file transcription-scores.json
 ```
+
+### Audio
+
+For audio evaluation, we used
+[audio-eval-tools](https://github.com/ik4sumii/audio-eval-tools) to compute most
+of the signal- and embedding-based metrics reported in the paper. The toolkit
+was originally developed for [FLOMSS](https://arxiv.org/abs/2610.17821).
 
 ## Training
 
